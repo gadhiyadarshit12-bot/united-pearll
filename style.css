@@ -2328,3 +2328,125 @@ header.scrolled {
 .fade-up {
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* ====================================================
+   SERVICE CARD REDESIGN — Colored Icon Boxes + Number Badge
+   ==================================================== */
+
+/* Card number badge */
+.service-card-number {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: var(--border-color);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -1px;
+  transition: color var(--transition-normal);
+}
+.service-card:hover .service-card-number {
+  color: rgba(79, 70, 229, 0.1);
+}
+
+/* Service icon: larger, rounded, white bg by default */
+.service-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  flex-shrink: 0;
+}
+.service-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Web: Blue */
+.service-icon--web {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+.service-card:hover .service-icon--web {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* App: Violet */
+.service-icon--app {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+.service-card:hover .service-icon--app {
+  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.3);
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Game: Indigo-Cyan */
+.service-icon--game {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+  color: #0891b2;
+  border: 1px solid #a5f3fc;
+}
+.service-card:hover .service-icon--game {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(8, 145, 178, 0.3);
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Design: Rose/Pink */
+.service-icon--design {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+.service-card:hover .service-icon--design {
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(225, 29, 72, 0.3);
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Google: White with real Google colors preserved */
+.service-icon--google {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.1);
+}
+.service-card:hover .service-icon--google {
+  background: #fff;
+  border-color: #4285F4;
+  box-shadow: 0 12px 24px rgba(66, 133, 244, 0.2);
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Meta: Facebook Blue */
+.service-icon--meta {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #1877F2;
+  border: 1px solid #bfdbfe;
+}
+.service-card:hover .service-icon--meta {
+  background: #1877F2;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(24, 119, 242, 0.3);
+  transform: scale(1.1) rotate(-3deg);
+}
