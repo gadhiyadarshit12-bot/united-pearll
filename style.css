@@ -2067,3 +2067,264 @@ footer {
   }
 }
 
+
+/* ====================================================
+   DESIGN REFRESH — HOVER EFFECTS & POLISH
+   ==================================================== */
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+  border-radius: 8px;
+  border: 2px solid var(--bg-primary);
+}
+
+/* ---- Section Tag: Animated border glow ---- */
+.section-tag {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition-normal), background var(--transition-normal);
+}
+.section-tag:hover {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+}
+
+/* ---- Buttons: Ripple-ready + improved glow ---- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255,255,255,0);
+  transition: background 0.3s ease;
+}
+.btn:hover::after {
+  background: rgba(255,255,255,0.08);
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+.btn-secondary:hover {
+  background: var(--gradient-soft);
+  color: var(--primary);
+  border-color: var(--primary-light);
+}
+
+/* ---- Header: Stronger scrolled state ---- */
+header.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.07);
+}
+
+/* ---- Logo: Hover subtle scale ---- */
+.logo {
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+.logo:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* ---- Nav Links: Gradient underline + color ---- */
+.nav-link::after {
+  border-radius: 2px;
+  height: 2.5px;
+  background: var(--gradient-main);
+}
+.nav-link:hover {
+  color: var(--primary);
+}
+
+/* ---- Hero: Richer ambient background ---- */
+.hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79, 70, 229, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(14, 165, 233, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, rgba(244, 63, 94, 0.04) 0%, transparent 50%);
+}
+
+/* ---- Hero title: gradient shimmer on hover ---- */
+.hero-title .text-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Service Cards: Colored left border on hover ---- */
+.service-card {
+  border-left: 3px solid transparent;
+}
+.service-card:hover {
+  border-left-color: var(--primary);
+}
+
+/* ---- Web Cards: Image overlay & button reveal ---- */
+.web-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(15, 23, 42, 0.18) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+.web-card:hover .web-preview::after {
+  opacity: 1;
+}
+.web-card {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.web-card:hover {
+  box-shadow: 0 20px 50px rgba(79, 70, 229, 0.15), 0 8px 20px rgba(15, 23, 42, 0.06);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+/* Web card tags: hover state ---- */
+.web-tags span {
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.web-tags span:hover {
+  background: var(--gradient-main);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+/* ---- App Cards: Glow border on hover ---- */
+.app-card {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.app-card:hover {
+  box-shadow: 0 20px 50px rgba(79, 70, 229, 0.13), 0 8px 20px rgba(15, 23, 42, 0.06);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+.app-icon {
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.app-card:hover .app-icon {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18);
+}
+
+/* ---- Stat Items: Gradient shimmer ---- */
+.stat-item {
+  position: relative;
+  overflow: hidden;
+}
+.stat-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  background: var(--gradient-soft);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+.stat-item:hover::before {
+  opacity: 1;
+}
+.stat-item:hover {
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.1);
+}
+
+/* ---- Contact Detail Cards: Lift + glow ---- */
+.contact-detail-card {
+  transition: all var(--transition-normal);
+}
+.contact-detail-card:hover {
+  transform: translateX(6px);
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.1);
+}
+.contact-icon {
+  transition: transform var(--transition-normal), background var(--transition-normal);
+}
+.contact-detail-card:hover .contact-icon {
+  background: var(--gradient-main);
+  color: #fff;
+  transform: scale(1.1) rotate(6deg);
+}
+
+/* ---- Form inputs: Smoother focus ---- */
+.form-input {
+  border-width: 1.5px;
+}
+.form-input:focus {
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1), 0 2px 8px rgba(79, 70, 229, 0.08);
+}
+
+/* ---- Portfolio Tab Buttons: Hover state ---- */
+.tab-btn:hover:not(.active) {
+  background: var(--gradient-soft);
+  color: var(--primary);
+  border-color: var(--primary-light);
+}
+.tab-btn {
+  transition: all var(--transition-normal);
+  font-size: 0.9rem;
+}
+
+/* ---- Footer link group: shift on hover ---- */
+.footer-link-group a {
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+  display: inline-block;
+}
+.footer-link-group a:hover {
+  padding-left: 6px;
+}
+
+/* ---- Social Icons: Bigger pop ---- */
+.social-icon {
+  transition: all var(--transition-fast);
+}
+.social-icon:hover {
+  transform: translateY(-4px) scale(1.12);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.2);
+}
+
+/* ---- Blog Hero Section: richer bg ---- */
+.blog-post-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(79, 70, 229, 0.06) 0%, transparent 60%),
+    var(--bg-secondary);
+}
+
+/* ---- Blog Listing Hero ---- */
+.blog-listing-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 30%, rgba(79, 70, 229, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(14, 165, 233, 0.05) 0%, transparent 50%);
+}
+
+/* ---- Section title gradient: animated ---- */
+.section-title .text-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* ---- Blog listing cards: hover state enhancement ---- */
+.blog-card {
+  transition: all var(--transition-normal);
+}
+.blog-card:hover {
+  box-shadow: 0 20px 50px rgba(79, 70, 229, 0.13), 0 6px 20px rgba(15, 23, 42, 0.06);
+  border-color: rgba(79, 70, 229, 0.2);
+}
+
+/* ---- Fade-up: smoother cubic easing ---- */
+.fade-up {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
