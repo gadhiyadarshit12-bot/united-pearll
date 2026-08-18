@@ -236,6 +236,14 @@ header .container {
   box-shadow: 0 0 8px var(--primary-light);
 }
 
+.logo-img {
+  height: 36px;
+  width: auto;
+  max-height: 40px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
 nav {
   display: flex;
   align-items: center;
