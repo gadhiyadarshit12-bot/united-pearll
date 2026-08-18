@@ -605,9 +605,24 @@ nav {
 }
 
 .portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2.5rem;
+}
+
+.portfolio-grid .web-card {
+  width: calc(50% - 1.25rem);
+  max-width: 560px;
+  flex: 0 0 calc(50% - 1.25rem);
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid .web-card {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
 }
 
 .apps-grid {
@@ -635,7 +650,7 @@ nav {
 }
 
 .portfolio-pane.active {
-  display: grid;
+  display: block;
   animation: fadeIn 0.5s ease-in-out;
 }
 
