@@ -33,30 +33,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Scroll spy - Active link highlight on scroll
-  const sections = document.querySelectorAll('section');
+  // 3. Scroll Spy — Highlight active nav link as section enters viewport
+  const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  const scrollSpy = () => {
-    let current = '';
-    const scrollPosition = window.scrollY + 120; // Offset for header height
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
+  // Map each section id to the nav link that matches it
+  const sectionNavMap = {
+    'hero':    ['index.html', '/', './'],
+    'services':['index.html', '/', './', 'services.html'],
+    'faq':     ['index.html', '/', './'],
+    'contact': ['contact.html'],
+    'portfolio':['portfolio.html'],
+    'about':   ['about.html'],
+    'blog':    ['blog/', 'blog/index.html'],
   };
-  window.addEventListener('scroll', scrollSpy);
+
+  // Determine which nav link matches a section id
+  const getNavLinkForSection = (id) => {
+    const candidates = sectionNavMap[id] || [];
+    for (const link of navLinks) {
+      const href = link.getAttribute('href') || '';
+      // Check if href ends with any candidate
+      if (candidates.some(c => href === c || href.endsWith('/' + c) || href.endsWith(c))) {
+        return link;
+      }
+    }
+    return null;
+  };
+
+  let activeLink = null;
+
+  const setActiveLink = (link) => {
+    if (link === activeLink) return;
+    if (activeLink) activeLink.classList.remove('active');
+    if (link) link.classList.add('active');
+    activeLink = link;
+  };
+
+  // Use IntersectionObserver to detect which section is most visible
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        const link = getNavLinkForSection(id);
+        if (link) setActiveLink(link);
+      }
+    });
+  }, {
+    rootMargin: '-25% 0px -65% 0px', // Trigger when section is in middle zone of viewport
+    threshold: 0
+  });
+
+  sections.forEach(section => sectionObserver.observe(section));
+
+  // Also set initial active based on current page filename
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href') || '';
+    if (href === currentPage || href === './' && currentPage === 'index.html') {
+      setActiveLink(link);
+    }
+  });
 
   // 4. Portfolio Tab Switcher
   const tabButtons = document.querySelectorAll('.tab-btn');
