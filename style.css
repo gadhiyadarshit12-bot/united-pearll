@@ -122,14 +122,25 @@ img {
   border: 1px solid transparent;
 }
 
-.btn-primary {
+.btn-primary,
+a.btn-primary,
+button.btn-primary,
+.blog-post-content a.btn-primary,
+.blog-post-body a.btn-primary,
+.btn-primary * {
   background: var(--gradient-main);
-  color: #ffffff;
+  color: #ffffff !important;
   box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+  text-decoration: none !important;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+a.btn-primary:hover,
+button.btn-primary:hover,
+.blog-post-content a.btn-primary:hover,
+.blog-post-body a.btn-primary:hover {
   background: var(--gradient-hover);
+  color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 15px 25px rgba(79, 70, 229, 0.3);
 }
