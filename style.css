@@ -246,7 +246,6 @@ a.logo img {
   max-width: 140px !important;
   object-fit: contain;
   vertical-align: middle;
-  mix-blend-mode: multiply;
   display: inline-block;
 }
 
