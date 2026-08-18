@@ -2093,21 +2093,10 @@ footer {
   background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
 }
 
-/* ---- Buttons: Ripple-ready + improved glow ---- */
+/* ---- Buttons: Improved glow ---- */
 .btn {
   position: relative;
   overflow: hidden;
-}
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgba(255,255,255,0);
-  transition: background 0.3s ease;
-}
-.btn:hover::after {
-  background: rgba(255,255,255,0.08);
 }
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible {
